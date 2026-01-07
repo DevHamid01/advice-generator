@@ -1,0 +1,59 @@
+/* Global styles and design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;800&display=swap');
+
+:root {
+  /* Colors from style guide */
+  --blue-200: hsl(193, 38%, 86%);
+  --green-300: hsl(150, 100%, 66%);
+  --blue-600: hsl(217, 19%, 38%);
+  --blue-900: hsl(217, 19%, 24%);
+  --blue-950: hsl(218, 23%, 16%);
+
+  /* Layout tokens */
+  --card-radius: 16px;
+  --card-padding: 2rem;
+  --max-width-mobile: 375px;
+  --max-width-desktop: 540px;
+
+  /* Typography */
+  --font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --quote-size: 28px; /* per guide */
+}
+
+/* Base reset */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+
+html { font-size: 16px; }
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  color: var(--blue-950);
+  /* Use only guide blues (no white backgrounds) */
+  background: radial-gradient(circle at 10% 10%, color-mix(in srgb, var(--blue-200) 68%, transparent), transparent 28%), linear-gradient(180deg, var(--blue-200) 0%, color-mix(in srgb, var(--blue-200) 76%, var(--blue-900) 24%) 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* Utility container to center the app */
+.app-container { width: 100%; max-width: var(--max-width-mobile); }
+
+@media (min-width: 1024px) {
+  .app-container { max-width: var(--max-width-desktop); }
+}
+
+/* Accessibility */
+:focus { outline: none; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--green-300) 18%, var(--blue-200)); outline-offset: 3px; border-radius: 8px; }
+
+/* Respect user preference */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* Small helpers */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }

@@ -1,0 +1,116 @@
+/* App-specific styles: blue-based, sharp, animated and responsive */
+
+/* Use tokens from index.css */
+@layer app;
+
+main {
+  width: 100%;
+  max-width: var(--max-width-mobile);
+  margin: 0 auto;
+  /* Card uses blue tones from the style guide (no white) */
+  background: linear-gradient(180deg, color-mix(in srgb, var(--blue-200) 92%, var(--blue-900) 8%) 0%, color-mix(in srgb, var(--blue-200) 78%, var(--blue-900) 22%) 100%);
+  border-radius: var(--card-radius);
+  box-shadow: 0 18px 50px color-mix(in srgb, var(--blue-950) 10%, transparent), 0 6px 18px color-mix(in srgb, var(--blue-950) 6%, transparent);
+  padding: var(--card-padding);
+  text-align: center;
+  transform-origin: center;
+  transform: translateZ(0);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--blue-950) 3%, transparent);
+  backdrop-filter: blur(4px) saturate(1.03);
+  animation: card-entrance 560ms cubic-bezier(.2,.9,.3,1) both;
+}
+
+@keyframes card-entrance {
+  from { opacity: 0; transform: translateY(8px) scale(.995); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Desktop widen */
+@media (min-width: 1024px) {
+  main { max-width: var(--max-width-desktop); padding: calc(var(--card-padding) + 0.5rem); }
+}
+
+/* Accent heading */
+h2 {
+  margin: 0 0 .5rem 0;
+  font-size: .8rem;
+  letter-spacing: .18em;
+  color: var(--blue-600);
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+/* Quote / Advice text (core element) */
+.advice-text {
+  margin: 0 0 1.25rem 0;
+  font-weight: 800;
+  color: var(--blue-950);
+  line-height: 1.25;
+  font-size: clamp(20px, 4.5vw, var(--quote-size)); /* responsive  */
+  transition: transform 220ms cubic-bezier(.2,.9,.3,1), color 220ms;
+  display: block;
+}
+
+/* Divider with subtle animation */
+.main-divider {
+  height: 8px;
+  width: 120px;
+  margin: 1.25rem auto;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue-200), transparent);
+  position: relative;
+  overflow: hidden;
+}
+
+.main-divider::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--blue-200) 25%, transparent), transparent);
+  transform: translateX(-30%);
+  animation: shimmer 2.6s linear infinite;
+  opacity: .6;
+}
+@keyframes shimmer { to { transform: translateX(130%); } }
+
+/* Button / Action */
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  background: linear-gradient(90deg, var(--green-300), color-mix(in srgb, var(--green-300) 86%, var(--blue-900) 14%));
+  color: var(--white, #fff);
+  border: none;
+  padding: .7rem 1rem;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 30px color-mix(in srgb, var(--green-300) 12%, transparent);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+.action-btn:hover { transform: translateY(-4px); box-shadow: 0 18px 40px color-mix(in srgb, var(--green-300) 12%, transparent); filter: saturate(1.06); }
+.action-btn:active { transform: translateY(-2px) scale(.998); }
+.action-btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--green-300) 18%, var(--blue-200)); }
+
+/* Logo micro animation */
+.logo { height: 4.4rem; width: auto; display: inline-block; transition: transform 300ms cubic-bezier(.2,.9,.3,1), filter 220ms; }
+.logo:hover { transform: translateY(-6px) rotate(-6deg); filter: drop-shadow(0 10px 30px color-mix(in srgb, var(--green-300) 12%, transparent)); }
+
+/* Hover card micro-interaction */
+@media (hover: hover) {
+  main:hover { transform: translateY(-6px) scale(1.004); box-shadow: 0 30px 70px color-mix(in srgb, var(--blue-950) 12%, transparent); }
+  .advice-text:hover { color: var(--blue-600); transform: translateY(-2px); }
+}
+
+/* Reduced motion already handled in index.css */
+
+/* Small screens tweaks */
+@media (max-width: 420px) {
+  main { padding: 1.5rem; border-radius: calc(var(--card-radius) - 4px); }
+  .advice-text { font-size: clamp(18px, 5.5vw, 24px); }
+  .logo { height: 3.6rem; }
+}
+
+/* Footer/credits */
+.credits { margin-top: 1.25rem; font-size: .85rem; color: var(--blue-600); opacity: .9; }
